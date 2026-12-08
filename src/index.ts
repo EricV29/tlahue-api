@@ -13,6 +13,8 @@ import { logger } from "./utils/logger.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.set("trust proxy", 1);
+
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN || "http://localhost:5173",
@@ -24,6 +26,7 @@ app.use(morganMiddleware);
 
 app.use(express.json());
 
+// Rate limiting
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
